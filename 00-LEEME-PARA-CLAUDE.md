@@ -4,9 +4,9 @@
 | | |
 |---|---|
 | Actualizado | 2026-12-29 |
-| Fase | Diseño decidido. **Sin código: falta que el creador apruebe empezar la entrega 1** |
-| En curso | Nada |
-| Siguiente | Entrega 1: motor de combate y simulador |
+| Fase | P0, entrega 1 aprobada por el creador el 2026-12-29 |
+| En curso | Entrega 1, rama `entrega-1-combate` |
+| Siguiente | Entrega 2: pantalla de combate en móvil. Sin aprobar todavía |
 | Bloqueos | Mockups D clean, antes de la entrega 2 |
 
 ## Qué es
