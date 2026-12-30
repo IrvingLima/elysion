@@ -22,13 +22,21 @@ Participan el héroe y **dos compañeros activos**. Solo actúan cuando los llam
 | Acción | Efecto inicial |
 |---|---|
 | Golpe | 4 de daño |
-| Técnica | 9 de daño, cuesta 2 de vigor. Quedas **expuesto**: recibes el doble hasta tu próximo turno |
+| Técnica | 9 de daño, cuesta 2 de vigor. Quedas **expuesto**: el golpe enemigo de ese turno te hace el doble |
 | Guardia | Recibes la mitad y ganas 1 de vigor |
-| Relevo | Eliges qué compañero entra: hace 4 de daño, aplica su rol y recibe el golpe por ti. Ganas 2 de vigor. Después hay una espera compartida de 2 turnos y no puedes repetir compañero |
+| Relevo | Eliges qué compañero entra: hace 4 de daño, aplica su rol y recibe el golpe por ti. Ganas 2 de vigor. Después hay una espera compartida de 2 turnos y no puedes repetir compañero, salvo que el otro haya caído |
 | Hablar | Solo en encuentros que lo permiten. Usa lo que descubriste en el mito |
 | Huir | Vuelves a la sala anterior. No disponible contra guardianes |
 
-Valores de partida: héroe 30 de vida y 3 de vigor (máximo 5); enemigo común 18 de vida; guardián 50 de vida con cambio de patrón al 50 %. Son una propuesta calculada a mano, **sin simular**. Se ajustan en la entrega 1.
+| Intención enemiga | Daño |
+|---|---|
+| Acecho | 0. Es el momento de la Técnica |
+| Embestida | 6 |
+| Furia | 12 |
+
+Valores: héroe 32 de vida y 3 de vigor (máximo 5); enemigo común 18 de vida; guardián 50 de vida con cambio de patrón al 50 %. Los números mandan en `js/motor.js` y `datos/laberinto.json`; si cambian, se vuelve a pasar el simulador.
+
+Medido contra Asterión en 20.000 combates por estrategia: leer la intención gana el 84 %; leerla sin usar el Relevo, el 8 %; alternar relevo y técnica sin mirar, el 28 %; repetir golpe, técnica o guardia, menos del 1 %.
 
 Objetivo: combate común de 3-6 turnos y guardián de 8-14. El vigor solo existe en combate y nunca limita cuánto puedes jugar.
 

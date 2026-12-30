@@ -37,7 +37,7 @@ La vida social sigue siendo un pilar: P0 la prueba con compañeros que opinan y 
 | Alta | El esquema dependía de campos y relaciones inexistentes, y los grandes monstruos están mal clasificados | Fichas a mano. Evidencia en `03` |
 | Alta | El combate se probaba tarde | Ahora es la entrega 1, con puerta de diversión en la 2 |
 | Media | «Desenlace que el jugador puede cambiar» no estaba definido | Laberinto especificado sala por sala en `01` |
-| Media | Combate sin números | Valores iniciales en `01`, **sin simular** |
+| Media | Combate sin números | Valores simulados en la entrega 1. Falta probarlos con personas |
 | Media | Faltan los mockups aprobados | Bloquean la entrega 2, no la 1 |
 | Media | El navegador puede borrar partidas | Respaldo, exportación y aviso |
 | Baja | «Elysion» puede estar ya en uso como marca | No comprobado. Revisar antes de publicar |

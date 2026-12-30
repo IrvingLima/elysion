@@ -1,0 +1,37 @@
+{
+  "enemigos": [
+    {
+      "id": "guardia-cnoso",
+      "tipo": "comun",
+      "nombre": "Guardia de Cnoso",
+      "texto": "Lleva tres turnos seguidos y nadie le ha dicho qué hay al fondo.",
+      "propio": true,
+      "vida": 18,
+      "patrones": [["acecho", "embestida", "embestida"]]
+    },
+    {
+      "id": "sabueso-corredores",
+      "tipo": "comun",
+      "nombre": "Sabueso de los corredores",
+      "texto": "Conoce cada esquina. Tú, no.",
+      "propio": true,
+      "vida": 18,
+      "patrones": [["acecho", "acecho", "furia"]]
+    },
+    {
+      "id": "asterion",
+      "tipo": "guardian",
+      "nombre": "Asterión",
+      "texto": "Todos lo llaman monstruo. Nadie le ha preguntado cómo se llama.",
+      "segun_fuentes": "Hijo de Pasífae y del toro de Poseidón. Minos lo encerró en el laberinto que construyó Dédalo.",
+      "fuentes": ["Apolodoro, Biblioteca 3.1.3-3.1.4", "Plutarco, Teseo 15"],
+      "manto_id": "8190206",
+      "vida": 50,
+      "escucha": true,
+      "patrones": [
+        ["acecho", "embestida", "embestida", "furia"],
+        ["acecho", "embestida", "furia"]
+      ]
+    }
+  ]
+}
