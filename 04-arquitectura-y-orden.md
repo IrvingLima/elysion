@@ -9,10 +9,13 @@
 ```
 ./
   index.html  estilo.css
-  js/motor.js        reglas y azar
+  js/motor.js        combate y azar
+  js/partida.js      escenas, decisiones y consecuencias
   js/guardado.js     guardar, validar, migrar, exportar
   js/ui.js           pantallas
-  datos/laberinto.json
+  datos/             polis.json y laberinto.json: todo el texto y los enemigos
+  recursos/          imágenes
+  sw.js              modo sin conexión
   pruebas/           node --test
 ```
 
@@ -27,6 +30,8 @@ Se divide un archivo cuando estorbe, no antes. Esta carpeta es la raíz del repo
 - Cada partida lleva número de versión. Las migraciones empiezan con el primer cambio de formato.
 
 ## Orden P0
+**Estado: las seis entregas están hechas (v0.6.0).** Queda la puerta de P0: probarlo con tres personas.
+
 El orden anterior dejaba el combate para la tercera entrega. Es la mayor duda del proyecto, así que va primero.
 
 | # | Entrega | Quedó bien si |

@@ -43,10 +43,10 @@ Objetivo: combate común de 3-6 turnos y guardián de 8-14. El vigor solo existe
 ## Compañeros con memoria
 Los dos viajan siempre contigo y opinan por separado: una misma decisión puede acercarte a uno y alejarte del otro. Cada uno tiene 20 de vida; si cae, no puede relevar hasta la siguiente sala.
 
-Cada compañero tiene un rol, dos valores que defiende y una opinión de ti de -3 a +3. La cambian solo decisiones marcadas del mito y el reparto del botín. La opinión altera sus frases y, en ±3, una acción concreta.
+Cada compañero tiene un rol, dos valores que defiende y una opinión de ti de -3 a +3. La cambian solo decisiones marcadas del mito y el reparto del botín. La opinión altera sus frases y, en ±3, el Relevo: con +3 hace 2 de daño más; con -3 solo te devuelve 1 de vigor.
 
-- **Escudera**: en Relevo recibe la mitad de daño. Valora proteger y cumplir la palabra.
-- **Rapsoda**: en Relevo revela las dos próximas intenciones. Valora la verdad y la piedad.
+- **Nerea, la Escudera**: en Relevo recibe la mitad de daño. Valora proteger y cumplir la palabra.
+- **Ione, la Rapsoda**: en Relevo revela las dos próximas intenciones. Valora la verdad y la piedad.
 
 ## Primer mito: el Laberinto de Creta
 Fuentes: Apolodoro, *Epítome* 1.7-1.9 y *Biblioteca* 3.1.3-3.1.4 y 3.15.8; Plutarco, *Teseo* 15-19.
@@ -73,6 +73,14 @@ Cercano. Los personajes hablan como gente con problemas, no como estatuas: frase
 
 ## Mito y versión propia
 Es una versión propia del mito. El códice distingue «lo que cuentan las fuentes» de «lo que ocurrió en tu partida».
+
+## Reglas concretas de P0
+- **Armas:** Xifos (golpe 4, técnica 9), Dory (4 y 8, la guardia hiere 2) y Labrys (3 y 11). Leyendo la intención ganan entre el 84 y el 86 % contra Asterión.
+- **Nivel:** depende del kleos: nivel 2 con 15 y nivel 3 con 55. Cada nivel da 4 de vida. Siempre se llega a Asterión con nivel 2.
+- **Heridas:** se conservan entre salas. Se cura en la polis, en la cámara (sala 4) y antes del guardián.
+- **Economía:** 10 óbolos al empezar, 20 si vienes de las islas. Mejorar el arma cuesta 30 y luego 60; el rumor, 10.
+- **Decisiones:** cada una se toma una sola vez. Regresar a la polis no permite repetir premios.
+- El hilo evita un combate, pero sin él se encuentran siempre las marcas de Dédalo.
 
 ## Alcance
 

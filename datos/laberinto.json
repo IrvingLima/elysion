@@ -1,37 +1,679 @@
 {
-  "enemigos": [
+ "enemigos": [
+  {
+   "id": "guardia-cnoso",
+   "tipo": "comun",
+   "nombre": "Guardia de Cnoso",
+   "texto": "Lleva tres turnos seguidos y nadie le ha dicho qué hay al fondo.",
+   "propio": true,
+   "vida": 18,
+   "patrones": [
+    [
+     "acecho",
+     "embestida",
+     "embestida"
+    ]
+   ]
+  },
+  {
+   "id": "sabueso-corredores",
+   "tipo": "comun",
+   "nombre": "Sabueso de los corredores",
+   "texto": "Conoce cada esquina. Tú, no.",
+   "propio": true,
+   "vida": 18,
+   "patrones": [
+    [
+     "acecho",
+     "acecho",
+     "furia"
+    ]
+   ]
+  },
+  {
+   "id": "asterion",
+   "tipo": "guardian",
+   "nombre": "Asterión",
+   "texto": "Todos lo llaman monstruo. Nadie le ha preguntado cómo se llama.",
+   "segun_fuentes": "Hijo de Pasífae y del toro de Poseidón. Minos lo encerró en el laberinto que construyó Dédalo.",
+   "fuentes": [
+    "Apolodoro, Biblioteca 3.1.3-3.1.4",
+    "Plutarco, Teseo 15"
+   ],
+   "manto_id": "8190206",
+   "vida": 50,
+   "escucha": true,
+   "patrones": [
+    [
+     "acecho",
+     "embestida",
+     "embestida",
+     "furia"
+    ],
+    [
+     "acecho",
+     "embestida",
+     "furia"
+    ]
+   ]
+  }
+ ],
+ "escenas": {
+  "viaje": {
+   "lugar": "Mar de Creta",
+   "fondo": "mar",
+   "una": true,
+   "texto": [
+    "La nave es silenciosa. Catorce jóvenes miran el agua o se miran los pies.",
+    "Al segundo día aparece una barca medio hundida. Un pescador se agarra al mástil con una mano y a su cesta con la otra."
+   ],
+   "opciones": [
     {
-      "id": "guardia-cnoso",
-      "tipo": "comun",
-      "nombre": "Guardia de Cnoso",
-      "texto": "Lleva tres turnos seguidos y nadie le ha dicho qué hay al fondo.",
-      "propio": true,
-      "vida": 18,
-      "patrones": [["acecho", "embestida", "embestida"]]
+     "t": "Saltar a por él",
+     "efectos": {
+      "kleos": 5
+     },
+     "ir": "puerto"
     },
     {
-      "id": "sabueso-corredores",
-      "tipo": "comun",
-      "nombre": "Sabueso de los corredores",
-      "texto": "Conoce cada esquina. Tú, no.",
-      "propio": true,
-      "vida": 18,
-      "patrones": [["acecho", "acecho", "furia"]]
+     "t": "Subirlo y preguntarle por Creta",
+     "efectos": {
+      "kleos": 5,
+      "marca": "pescador"
+     },
+     "ir": "puerto"
     },
     {
-      "id": "asterion",
-      "tipo": "guardian",
-      "nombre": "Asterión",
-      "texto": "Todos lo llaman monstruo. Nadie le ha preguntado cómo se llama.",
-      "segun_fuentes": "Hijo de Pasífae y del toro de Poseidón. Minos lo encerró en el laberinto que construyó Dédalo.",
-      "fuentes": ["Apolodoro, Biblioteca 3.1.3-3.1.4", "Plutarco, Teseo 15"],
-      "manto_id": "8190206",
-      "vida": 50,
-      "escucha": true,
-      "patrones": [
-        ["acecho", "embestida", "embestida", "furia"],
-        ["acecho", "embestida", "furia"]
-      ]
+     "t": "Quedarte con su carga y seguir",
+     "efectos": {
+      "obolos": 12,
+      "escudera": -1,
+      "rapsoda": -1
+     },
+     "ir": "puerto"
     }
+   ]
+  },
+  "puerto": {
+   "lugar": "1 · El puerto de Cnoso",
+   "fondo": "sala-1",
+   "sala": true,
+   "una": true,
+   "texto": [
+    "Arriba, el palacio. Abajo, un funcionario que cuenta jóvenes como si fueran ánforas.",
+    {
+     "si": {
+      "marca": "pescador"
+     },
+     "t": "El pescador te lo había advertido: «Los guardias no son malos. Tienen miedo. Es peor»."
+    },
+    "El hijo de Filira se llama Licas y tiene la voz temblando. «¿Vamos a volver?», te pregunta delante de todos."
+   ],
+   "opciones": [
+    {
+     "t": "«Van a volver. Te doy mi palabra»",
+     "efectos": {
+      "marca": "promesa",
+      "escudera": 1
+     },
+     "ir": "ariadna"
+    },
+    {
+     "t": "«No lo sé. Pero no van a entrar solos»",
+     "efectos": {
+      "rapsoda": 1
+     },
+     "ir": "ariadna"
+    },
+    {
+     "t": "Nombrarle a los vecinos de tu calle hasta que sonría",
+     "si": {
+      "marca": "origen-atenas"
+     },
+     "efectos": {
+      "marca": "promesa",
+      "kleos": 3,
+      "escudera": 1
+     },
+     "ir": "ariadna"
+    },
+    {
+     "t": "Fingir que no lo has oído",
+     "efectos": {
+      "escudera": -1,
+      "rapsoda": -1
+     },
+     "ir": "ariadna"
+    }
+   ]
+  },
+  "ariadna": {
+   "lugar": "2 · El hilo de Ariadna",
+   "fondo": "sala-2",
+   "retrato": "ariadna",
+   "sala": true,
+   "una": true,
+   "texto": [
+    "Una chica con vestido de palacio te corta el paso junto a la puerta de piedra. Lleva un ovillo que brilla.",
+    "«Soy Ariadna. Con esto se entra y, sobre todo, se sale. A cambio, me sacas de esta isla. El que está ahí dentro es mi hermano y aquí nadie lo dice en voz alta»."
+   ],
+   "opciones": [
+    {
+     "t": "«Trato hecho. Te vienes con nosotros»",
+     "efectos": {
+      "marca": [
+       "hilo",
+       "trato"
+      ]
+     },
+     "ir": "puerta-guardia"
+    },
+    {
+     "t": "«Te lo pago, pero no puedo prometerte un viaje»",
+     "coste": 15,
+     "efectos": {
+      "marca": "hilo"
+     },
+     "ir": "puerta-guardia"
+    },
+    {
+     "t": "«Guárdalo. Encontraré la salida»",
+     "efectos": {
+      "kleos": 5
+     },
+     "ir": "puerta-guardia"
+    }
+   ]
+  },
+  "puerta-guardia": {
+   "lugar": "2 · La puerta de piedra",
+   "fondo": "sala-2",
+   "texto": [
+    "Un guardia baja la lanza. «Nadie entra antes de la hora. Tampoco después»."
+   ],
+   "combate": {
+    "enemigo": "guardia-cnoso",
+    "victoria": "corredores",
+    "huida": "puerta-respiro",
+    "efectos": {
+     "kleos": 8,
+     "obolos": 20
+    }
+   }
+  },
+  "puerta-respiro": {
+   "lugar": "2 · Junto a la puerta",
+   "fondo": "sala-2",
+   "texto": [
+    "Retrocedes. El guardia no te sigue: también él se ha sentado a respirar."
+   ],
+   "opciones": [
+    {
+     "t": "Volver a la puerta",
+     "ir": "puerta-guardia"
+    },
+    {
+     "t": "Regresar a Atenas",
+     "efectos": {
+      "marca": "en-creta"
+     },
+     "ir": "polis"
+    }
+   ]
+  },
+  "corredores": {
+   "lugar": "3 · Los corredores",
+   "fondo": "sala-3",
+   "sala": true,
+   "una": true,
+   "texto": [
+    {
+     "si": {
+      "marca": "hilo"
+     },
+     "t": "El hilo se estira detrás de ti y da un poco de luz. Delante, todos los pasillos parecen el mismo."
+    },
+    {
+     "si": {
+      "no": "hilo"
+     },
+     "t": "Sin hilo, cada esquina se parece a la anterior. Ione canta bajito para no perder la cuenta."
+    },
+    {
+     "si": {
+      "marca": "origen-creta"
+     },
+     "t": "Junto a tu mano hay una marca de cantero. La conoces: en tu pueblo significaba «por aquí no»."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "Seguir el hilo sin desviarte",
+     "si": {
+      "marca": "hilo"
+     },
+     "efectos": {
+      "marca": "en-creta"
+     },
+     "ir": "sabueso"
+    },
+    {
+     "t": "Dejar el hilo un momento y seguir las marcas de la pared",
+     "si": {
+      "marca": "hilo"
+     },
+     "efectos": {
+      "marca": "en-creta"
+     },
+     "ir": "marcas-dedalo"
+    },
+    {
+     "t": "Caminar pegados a la pared izquierda",
+     "si": {
+      "no": "hilo"
+     },
+     "efectos": {
+      "marca": "en-creta"
+     },
+     "ir": "perdidos"
+    },
+    {
+     "t": "Leer las marcas del cantero",
+     "si": {
+      "marca": "origen-creta",
+      "no": "hilo"
+     },
+     "efectos": {
+      "marca": "en-creta"
+     },
+     "ir": "marcas-dedalo"
+    }
+   ]
+  },
+  "perdidos": {
+   "lugar": "3 · Perdidos",
+   "fondo": "sala-3",
+   "texto": [
+    "Das la vuelta a una esquina y te topas con otro guardia. Está tan perdido como tú, pero él tiene lanza."
+   ],
+   "combate": {
+    "enemigo": "guardia-cnoso",
+    "victoria": "marcas-dedalo",
+    "huida": "corredores-respiro",
+    "efectos": {
+     "kleos": 8,
+     "obolos": 10
+    }
+   }
+  },
+  "marcas-dedalo": {
+   "lugar": "3 · Las marcas de Dédalo",
+   "fondo": "sala-3",
+   "una": true,
+   "texto": [
+    "Detrás de una losa suelta hay dibujos del arquitecto: poleas, contrapesos, una puerta que solo se cierra desde fuera.",
+    "Al margen, con otra letra: «Para el hijo de la reina, una casa sin salida. Que los dioses me perdonen el oficio»."
+   ],
+   "opciones": [
+    {
+     "t": "Memorizar el mecanismo y seguir",
+     "efectos": {
+      "marca": "dedalo",
+      "kleos": 5
+     },
+     "ir": "sabueso"
+    }
+   ]
+  },
+  "sabueso": {
+   "lugar": "3 · Algo escucha",
+   "fondo": "sala-3",
+   "texto": [
+    "Unas uñas contra la piedra. Luego, nada. Eso es lo malo."
+   ],
+   "combate": {
+    "enemigo": "sabueso-corredores",
+    "victoria": "reparto",
+    "huida": "corredores-respiro",
+    "efectos": {
+     "kleos": 8
+    }
+   }
+  },
+  "corredores-respiro": {
+   "lugar": "3 · Un rincón tranquilo",
+   "fondo": "sala-3",
+   "texto": [
+    "Se escondieron a tiempo. Nerea aprieta una venda. «Cuando digas»."
+   ],
+   "opciones": [
+    {
+     "t": "Seguir adelante",
+     "ir": "@sala"
+    },
+    {
+     "t": "Regresar a Atenas",
+     "ir": "polis"
+    }
+   ]
+  },
+  "reparto": {
+   "lugar": "3 · Una bolsa olvidada",
+   "fondo": "sala-3",
+   "una": true,
+   "texto": [
+    "En el rincón del sabueso hay una bolsa con 30 óbolos. Alguien entró aquí con planes de volver.",
+    "Nerea e Ione te miran. No dicen nada, que es su forma de decir algo."
+   ],
+   "opciones": [
+    {
+     "t": "Repartirla entre los tres",
+     "efectos": {
+      "obolos": 10,
+      "escudera": 1,
+      "rapsoda": 1
+     },
+     "ir": "camara"
+    },
+    {
+     "t": "Quedártela casi toda: tú llevas el arma",
+     "efectos": {
+      "obolos": 25,
+      "escudera": -1,
+      "rapsoda": -1
+     },
+     "ir": "camara"
+    },
+    {
+     "t": "Guardarla para la familia de quien la perdió",
+     "efectos": {
+      "kleos": 5,
+      "rapsoda": 1
+     },
+     "ir": "camara"
+    }
+   ]
+  },
+  "camara": {
+   "lugar": "4 · La cámara de los nombres",
+   "fondo": "sala-4",
+   "sala": true,
+   "una": true,
+   "descanso": true,
+   "texto": [
+    "Hay agua limpia y un poco de luz. Pueden descansar. Las paredes están llenas de signos rayados a golpes, y en el techo alguien dibujó estrellas, muy abajo, a la altura de un niño subido a algo.",
+    "Una frase se repite: «Tengo madre y no me nombra. Tengo casa y no puedo salir. Quien me trae la comida, llora. ¿Quién soy?».",
+    {
+     "si": {
+      "marca": "rumor"
+     },
+     "t": "Piensas en lo que contó el marinero: la reina sí le puso nombre."
+    },
+    {
+     "si": {
+      "marca": "dedalo"
+     },
+     "t": "Piensas en la nota de Dédalo: «Para el hijo de la reina»."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "«Un monstruo»",
+     "efectos": {
+      "rapsoda": -1
+     },
+     "ir": "umbral"
+    },
+    {
+     "t": "«Un castigo de los dioses»",
+     "ir": "umbral"
+    },
+    {
+     "t": "«Un hijo al que escondieron»",
+     "efectos": {
+      "marca": "enigma",
+      "kleos": 5,
+      "rapsoda": 1
+     },
+     "ir": "umbral"
+    }
+   ]
+  },
+  "umbral": {
+   "lugar": "5 · Antes de entrar",
+   "fondo": "sala-5",
+   "sala": true,
+   "descanso": true,
+   "texto": [
+    "Al fondo se abre una sala redonda. Algo grande respira despacio, como quien intenta dormir.",
+    {
+     "si": {
+      "marca": "enigma"
+     },
+     "t": "Ione te toca el brazo. «Se llama Asterión. Cuando esté cansado de pelear, díselo. Creo que nadie se lo ha dicho nunca»."
+    },
+    {
+     "si": {
+      "marca": "dedalo"
+     },
+     "t": "«Si no hay otra, ya sabemos cerrar esto desde fuera», murmura Nerea."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "Entrar",
+     "ir": "asterion"
+    },
+    {
+     "t": "Regresar a Atenas a prepararte",
+     "ir": "polis"
+    }
+   ]
+  },
+  "asterion": {
+   "lugar": "5 · Asterión",
+   "fondo": "sala-5",
+   "texto": [
+    "Se pone en pie. No ruge. Te mira el arma y suspira."
+   ],
+   "combate": {
+    "enemigo": "asterion",
+    "victoria": "asterion-caido",
+    "palabra": "asterion-habla",
+    "efectos": {
+     "kleos": 10
+    }
+   }
+  },
+  "asterion-caido": {
+   "lugar": "5 · En el suelo",
+   "fondo": "sala-5",
+   "una": true,
+   "texto": [
+    "Asterión cae de rodillas. Las estrellas de su piel se apagan una a una. No pide nada.",
+    "«Decide tú», dice Nerea. «Pero decide rápido, que esto pesa»."
+   ],
+   "opciones": [
+    {
+     "t": "Matarlo",
+     "efectos": {
+      "marca": [
+       "fin",
+       "fin-matar"
+      ],
+      "kleos": 30,
+      "obolos": 30,
+      "rapsoda": -2
+     },
+     "ir": "fin-matar"
+    },
+    {
+     "t": "Dejarlo vivo y cerrar el Laberinto",
+     "si": {
+      "marca": "dedalo"
+     },
+     "pista": {
+      "t": "No sabes cómo se cierra este lugar"
+     },
+     "efectos": {
+      "marca": [
+       "fin",
+       "fin-encierro"
+      ],
+      "kleos": 10,
+      "obolos": 80,
+      "escudera": -1,
+      "rapsoda": -1
+     },
+     "ir": "fin-encierro"
+    }
+   ]
+  },
+  "asterion-habla": {
+   "lugar": "5 · Un nombre",
+   "fondo": "sala-5",
+   "una": true,
+   "texto": [
+    "Bajas el arma. «Asterión», dices. Y él se queda quieto, como si le hubieras tocado la espalda.",
+    "«Así me llamaba ella», contesta. Tiene la voz ronca de no usarla. «¿Todavía hay cielo?»."
+   ],
+   "opciones": [
+    {
+     "t": "«Ven a verlo»",
+     "efectos": {
+      "marca": [
+       "fin",
+       "fin-liberar"
+      ],
+      "kleos": 25,
+      "rapsoda": 2,
+      "escudera": 1
+     },
+     "ir": "fin-liberar"
+    }
+   ]
+  },
+  "fin-matar": {
+   "lugar": "Asterión ha muerto",
+   "fondo": "sala-5",
+   "fin": true,
+   "texto": [
+    "No hay música. Solo catorce jóvenes que lloran de alivio y Ione, que apunta un nombre para que no se pierda.",
+    {
+     "si": {
+      "marca": "promesa"
+     },
+     "t": "Licas te aprieta la mano. Cumpliste tu palabra."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "Ir al muelle",
+     "ir": "muelle"
+    }
+   ]
+  },
+  "fin-liberar": {
+   "lugar": "Asterión es libre",
+   "fondo": "sala-5",
+   "fin": true,
+   "texto": [
+    "Sale agachado por costumbre, aunque la puerta es alta. Mira hacia arriba mucho rato. Nadie le mete prisa.",
+    {
+     "si": {
+      "marca": "promesa"
+     },
+     "t": "Licas, que le tenía pánico, acaba explicándole cuál es la estrella del norte."
+    },
+    "En el palacio suenan campanas. Minos no lo va a perdonar."
+   ],
+   "opciones": [
+    {
+     "t": "Correr al muelle",
+     "ir": "muelle"
+    }
+   ]
+  },
+  "fin-encierro": {
+   "lugar": "El Laberinto sigue cerrado",
+   "fondo": "sala-5",
+   "retrato": "minos",
+   "fin": true,
+   "texto": [
+    "El contrapeso baja y la puerta encaja sin ruido. Dédalo era bueno en lo suyo.",
+    "Minos te paga en persona. «Llévate a estos catorce. El trato con Atenas, por supuesto, sigue en pie». Sonríe con la boca.",
+    {
+     "si": {
+      "marca": "promesa"
+     },
+     "t": "«Dijiste que íbamos a volver», dice Licas. «No dijiste que mandarían a otros»."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "Ir al muelle",
+     "ir": "muelle"
+    }
+   ]
+  },
+  "muelle": {
+   "lugar": "El muelle, de noche",
+   "fondo": "sala-1",
+   "una": true,
+   "texto": [
+    {
+     "si": {
+      "marca": "trato"
+     },
+     "t": "Ariadna espera con un hatillo pequeño. Es todo lo que se lleva de su vida. «¿Subo?»"
+    },
+    {
+     "si": {
+      "no": "trato"
+     },
+     "t": "La nave está lista. Ariadna mira desde lejos y levanta la mano. No esperaba más."
+    }
+   ],
+   "opciones": [
+    {
+     "t": "«Sube. Era el trato»",
+     "si": {
+      "marca": "trato"
+     },
+     "efectos": {
+      "marca": "ariadna-viene",
+      "escudera": 1
+     },
+     "ir": "polis"
+    },
+    {
+     "t": "Zarpar sin ella",
+     "si": {
+      "marca": "trato"
+     },
+     "efectos": {
+      "marca": "ariadna-abandonada",
+      "escudera": -1,
+      "rapsoda": -1
+     },
+     "ir": "polis"
+    },
+    {
+     "t": "Zarpar",
+     "si": {
+      "no": "trato"
+     },
+     "ir": "polis"
+    }
+   ]
+  }
+ },
+ "fuentes": {
+  "texto": "Los autores antiguos cuentan que Minos exigía a Atenas un tributo de jóvenes, que Ariadna dio el hilo a Teseo y que Teseo mató al Minotauro, llamado también Asterión o Asterio. Plutarco recoge versiones que no coinciden entre sí.",
+  "citas": [
+   "Apolodoro, Biblioteca 3.1.3-3.1.4 y 3.15.8",
+   "Apolodoro, Epítome 1.7-1.9",
+   "Plutarco, Teseo 15-19"
   ]
+ }
 }
