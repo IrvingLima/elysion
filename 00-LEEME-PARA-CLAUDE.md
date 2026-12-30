@@ -10,7 +10,9 @@
 | Bloqueos | Ninguno. Faltan los lotes 2 a 4: donde no hay imagen se ven degradados e iconos provisionales |
 
 ## Jugar
-`python -m http.server` en esta carpeta y abrir `http://localhost:8000`. Con doble clic no funciona.
+En línea: https://irvinglima.github.io/elysion/. **Todo lo que llega a `main` se publica ahí solo**, en un minuto o dos: pasar las pruebas antes de fusionar.
+
+En local: `python -m http.server` en esta carpeta y abrir `http://localhost:8000`. Con doble clic no funciona.
 
 ## Añadir una imagen
 Se guarda en `recursos/`, se enlaza en `estilo.css` (fondos) o en `IMAGENES` de `js/ui.js` (enemigos) y se añade a la lista de `sw.js`. Una prueba avisa si falta en la lista.
