@@ -1,0 +1,1 @@
+@00-LEEME-PARA-CLAUDE.md
