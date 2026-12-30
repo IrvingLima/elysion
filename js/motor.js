@@ -2,7 +2,7 @@
 
 export const REGLAS = {
   vida: 32, vigor: 3, vigorMax: 5, vidaCompanero: 20,
-  golpe: 4, tecnica: 9, costeTecnica: 2, relevo: 4, vigorRelevo: 2, esperaRelevo: 2,
+  golpe: 4, tecnica: 9, contra: 0, costeTecnica: 2, relevo: 4, vigorRelevo: 2, esperaRelevo: 2,
 };
 export const COMPANEROS = ['escudera', 'rapsoda'];
 export const INTENCIONES = {
@@ -12,7 +12,7 @@ export const INTENCIONES = {
 };
 
 // mulberry32: la posición vive en el estado, así que recargar no cambia el resultado
-function azar(estado) {
+export function azar(estado) {
   estado.azar = (estado.azar + 0x6d2b79f5) >>> 0;
   let t = estado.azar;
   t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -25,11 +25,15 @@ function llenarCola(estado) {
   while (estado.cola.length < 3) estado.cola.push(patron[Math.floor(azar(estado) * patron.length)]);
 }
 
-export function iniciarCombate(ficha, semilla, { sabeHablar = false } = {}) {
+// heroe: vida, vidaMax y daños propios. opinion: de -3 a 3 por compañera
+export function iniciarCombate(ficha, semilla, { sabeHablar = false, heroe = {}, opinion = {} } = {}) {
   const estado = {
     azar: semilla >>> 0, turno: 1, fin: null, sabeHablar,
-    heroe: { vida: REGLAS.vida, vigor: REGLAS.vigor },
-    companeros: Object.fromEntries(COMPANEROS.map((c) => [c, { vida: REGLAS.vidaCompanero }])),
+    heroe: {
+      vida: REGLAS.vida, vidaMax: REGLAS.vida, vigor: REGLAS.vigor,
+      golpe: REGLAS.golpe, tecnica: REGLAS.tecnica, contra: REGLAS.contra, ...heroe,
+    },
+    companeros: Object.fromEntries(COMPANEROS.map((c) => [c, { vida: REGLAS.vidaCompanero, opinion: opinion[c] ?? 0 }])),
     espera: 0, ultimoRelevo: null,
     enemigo: {
       id: ficha.id, vida: ficha.vida, vidaMax: ficha.vida, fase: 0,
@@ -89,14 +93,19 @@ export function aplicar(anterior, accion) {
   if (accion.tipo === 'huir') return terminar('huida');
   if (accion.tipo === 'hablar') return terminar('palabra');
 
-  const dano = REGLAS[accion.tipo] ?? 0;
+  // Con opinión 3 la compañera pega más; con -3 te deja recuperar menos aliento
+  const opinion = companeros[accion.companero]?.opinion ?? 0;
+  const dano = {
+    golpe: heroe.golpe, tecnica: heroe.tecnica, guardia: heroe.contra,
+    relevo: REGLAS.relevo + (opinion >= 3 ? 2 : 0),
+  }[accion.tipo];
   if (dano) {
     enemigo.vida = Math.max(0, enemigo.vida - dano);
     eventos.push({ tipo: 'dano', a: 'enemigo', dano, con: accion.tipo });
   }
   if (accion.tipo === 'tecnica') heroe.vigor -= REGLAS.costeTecnica;
   if (accion.tipo === 'guardia') ganarVigor(1);
-  if (accion.tipo === 'relevo') ganarVigor(REGLAS.vigorRelevo);
+  if (accion.tipo === 'relevo') ganarVigor(REGLAS.vigorRelevo - (opinion <= -3 ? 1 : 0));
   if (enemigo.vida === 0) return terminar('victoria');
 
   // El enemigo cumple la intención que estaba a la vista

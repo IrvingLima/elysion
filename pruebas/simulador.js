@@ -1,7 +1,7 @@
 // node pruebas/simulador.js  -> tabla de victorias por enemigo y estrategia
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { COMPANEROS, INTENCIONES, REGLAS, aplicar, impedimento, iniciarCombate, intencionesVisibles } from '../js/motor.js';
+import { COMPANEROS, INTENCIONES, aplicar, impedimento, iniciarCombate, intencionesVisibles } from '../js/motor.js';
 
 export const { enemigos } = JSON.parse(readFileSync(new URL('../datos/laberinto.json', import.meta.url)));
 
@@ -14,8 +14,8 @@ function leer(e, { conRelevo = true, conTecnica = true } = {}) {
   const [ahora, luego] = intencionesVisibles(e);
   const dano = INTENCIONES[ahora].dano;
   const tecnica = conTecnica && puede(e, TECNICA);
-  if (e.enemigo.vida <= REGLAS.golpe) return GOLPE;
-  if (tecnica && e.enemigo.vida <= REGLAS.tecnica) return TECNICA;
+  if (e.enemigo.vida <= e.heroe.golpe) return GOLPE;
+  if (tecnica && e.enemigo.vida <= e.heroe.tecnica) return TECNICA;
   if (dano === 0) return tecnica ? TECNICA : luego === 'acecho' ? GUARDIA : GOLPE;
   const r = conRelevo && relevo(e);
   if (r) return r;
@@ -33,11 +33,11 @@ export const ESTRATEGIAS = {
   'relevo y técnica': (e) => relevo(e) ?? (puede(e, TECNICA) ? TECNICA : GOLPE),
 };
 
-export function simular(ficha, estrategia, veces = 1000) {
+export function simular(ficha, estrategia, veces = 1000, opciones = {}) {
   let victorias = 0, turnos = 0, acciones = 0, vida = 0;
   const usos = {};
   for (let semilla = 1; semilla <= veces; semilla++) {
-    let e = iniciarCombate(ficha, semilla * 7919);
+    let e = iniciarCombate(ficha, semilla * 7919, opciones);
     // Tope: solo guardia puede no acabar nunca; cuenta como no ganar
     while (!e.fin && e.turno <= 100) {
       const a = estrategia(e);

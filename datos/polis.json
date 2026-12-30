@@ -1,0 +1,113 @@
+{
+  "enemigos": [
+    {
+      "id": "toro-paja", "tipo": "entrenamiento", "nombre": "Toro de paja",
+      "texto": "Ione empuja el carro por detrás. Se lo toma muy en serio.",
+      "propio": true, "vida": 14, "patrones": [["acecho", "embestida"]]
+    }
+  ],
+  "escenas": {
+    "inicio": {
+      "lugar": "Atenas, el puerto", "fondo": "polis", "una": true,
+      "texto": [
+        "Llegas a Atenas con lo puesto, {nombre}. En el muelle nadie grita ni regatea: hay una nave de velas negras y todo el mundo finge que no la ve.",
+        "Dos mujeres te estaban esperando. Nerea lleva un escudo más viejo que ella. Ione, una lira y cara de tener preguntas.",
+        "«Tú eres quien viene a ayudar, ¿no?», dice Nerea. «Pues ya somos tres. No es un ejército, pero comemos menos»."
+      ],
+      "opciones": [{ "t": "Ir con ellas a la ciudad", "ir": "polis" }]
+    },
+    "polis": {
+      "lugar": "Atenas", "fondo": "polis", "seguro": true,
+      "texto": [
+        { "si": { "no": ["encargo", "fin"] }, "t": "Huele a pan y a mar. En el ágora, un grupo de gente habla en voz baja alrededor de una mujer." },
+        { "si": { "marca": "encargo", "no": "fin" }, "t": "La nave de velas negras sigue en el puerto. En la ciudad ya saben que vas a subir a ella." },
+        { "si": { "marca": "fin-matar" }, "t": "Te reconocen por la calle. Un niño corre con dos ramas en la cabeza y otro lo persigue gritando tu nombre. Ione mira hacia otro lado." },
+        { "si": { "marca": "fin-liberar" }, "t": "Dicen que han visto a un hombre muy alto caminando de noche por la costa. Las madres guardan a los niños. Una le ha dejado pan en la puerta." },
+        { "si": { "marca": "fin-encierro" }, "t": "Llevas la bolsa llena. Las familias del tributo cruzan la calle cuando te ven venir." }
+      ],
+      "opciones": [
+        { "t": "Ágora", "ir": "agora" },
+        { "t": "Herrero", "ir": "herrero" },
+        { "t": "Templo", "ir": "templo" },
+        { "t": "Entrenar con el toro de paja", "ir": "palestra" },
+        { "t": "Subir a la nave hacia Creta", "si": { "marca": "encargo", "no": "en-creta" }, "ir": "viaje" },
+        { "t": "Volver al Laberinto", "si": { "marca": "en-creta", "no": "fin" }, "ir": "@sala" },
+        { "t": "Cerrar esta historia", "si": { "marca": "fin" }, "ir": "epilogo" }
+      ]
+    },
+    "agora": {
+      "lugar": "Ágora de Atenas", "fondo": "polis", "seguro": true,
+      "texto": [
+        { "si": { "no": "encargo" }, "t": "La mujer se llama Filira. «Cada cierto tiempo, Creta nos pide catorce jóvenes. Los meten en un laberinto y no sale ninguno. Esta vez va mi hijo». No llora. Se nota que ya lo ha hecho." },
+        { "si": { "marca": "encargo", "no": "fin" }, "t": "Filira sigue en su sitio. Te saluda con la cabeza, como quien no quiere hacerse ilusiones." },
+        { "si": { "marca": "rumor", "no": "fin" }, "t": "Recuerdas lo que te contó el marinero: «La reina lo llamaba Asterión, como las estrellas. Una no le pone nombre a un monstruo»." },
+        { "si": { "marca": "fin-matar" }, "t": "Filira te abraza tan fuerte que cruje algo. Su hijo cuenta la historia y en cada versión el toro es más grande. Un cazador se acerca: «En Calidón hay un jabalí que no deja a nadie en paz. Pensé en ti»." },
+        { "si": { "marca": "fin-liberar" }, "t": "«Mi hijo dice que lo soltaste», dice Filira. «No sé si darte las gracias o cerrar la puerta». Se lo piensa. «Las dos cosas». El marinero avisa: Minos ha prohibido que vuelvas a pisar Creta." },
+        { "si": { "marca": "fin-encierro" }, "t": "El hijo de Filira ha vuelto, pero ella no te mira. «Este año el mío. ¿Y el que viene? ¿De quién será el hijo?». Nadie te responde al saludo." },
+        { "si": { "marca": "ariadna-viene" }, "t": "Ariadna regatea el precio de unos higos. Va ganando." },
+        { "si": { "marca": "ariadna-abandonada" }, "t": "Alguien pregunta en voz alta qué fue de la chica del hilo. Nadie en tu grupo contesta." }
+      ],
+      "opciones": [
+        { "t": "«Traeré a tu hijo de vuelta»", "si": { "no": "encargo" }, "efectos": { "marca": "encargo", "escudera": 1 }, "ir": "agora" },
+        { "t": "«Iré, pero no prometo milagros»", "si": { "no": "encargo" }, "efectos": { "marca": "encargo", "rapsoda": 1 }, "ir": "agora" },
+        { "t": "Invitar a un marinero cretense a hablar", "si": { "marca": "encargo", "no": ["rumor", "fin"] }, "coste": 10, "efectos": { "marca": "rumor" }, "ir": "agora" },
+        { "t": "Volver a la ciudad", "ir": "polis" }
+      ]
+    },
+    "herrero": {
+      "lugar": "La fragua de Butes", "fondo": "fragua", "seguro": true,
+      "texto": [
+        { "si": { "no": "mejora-1" }, "t": "Butes mira tu arma como quien mira a un perro mojado. «Eso corta. Más o menos. Por 30 óbolos cortaría de verdad»." },
+        { "si": { "marca": "mejora-1", "no": "mejora-2" }, "t": "«Ahora sí parece un arma», dice Butes. «Por 60 óbolos le hago algo de lo que presumir»." },
+        { "si": { "marca": "mejora-2" }, "t": "«No la puedo mejorar más. Bueno, sí, pero tendrías que casarte con ella»." }
+      ],
+      "opciones": [
+        { "t": "Afilar el arma: +1 de daño", "si": { "no": "mejora-1" }, "coste": 30, "efectos": { "marca": "mejora-1", "mejora": 1 }, "ir": "herrero" },
+        { "t": "Reforjar el arma: +1 de daño", "si": { "marca": "mejora-1", "no": "mejora-2" }, "coste": 60, "efectos": { "marca": "mejora-2", "mejora": 1 }, "ir": "herrero" },
+        { "t": "Volver a la ciudad", "ir": "polis" }
+      ]
+    },
+    "templo": {
+      "lugar": "El templo", "fondo": "templo", "seguro": true,
+      "texto": [
+        { "si": { "no": "fin" }, "t": "La sacerdotisa barre la entrada. «¿Vas a pelear? Entonces mira antes de moverte. Si el otro acecha, aprovecha y dale con todo. Si le ves la furia, cúbrete o deja que entre una de tus amigas»." },
+        { "si": { "no": "fin" }, "t": "«Y cuidado con la técnica: mientras la haces, eres una puerta abierta»." },
+        { "si": { "marca": "fin" }, "t": "La sacerdotisa te hace sitio en el banco. «Hay quien viene a pedir perdón y quien viene a presumir. Tú siéntate y luego decides»." }
+      ],
+      "opciones": [{ "t": "Volver a la ciudad", "ir": "polis" }]
+    },
+    "despertar": {
+      "lugar": "El templo", "fondo": "templo", "seguro": true,
+      "texto": [
+        "Abres los ojos en un banco del templo. Nerea duerme sentada, con el escudo en las rodillas. Ione no duerme.",
+        "«Pesas muchísimo», dice Ione. «Te lo digo con cariño. Se nos cayó algo de la bolsa por el camino, pero tú no»."
+      ],
+      "opciones": [{ "t": "Levantarte", "ir": "polis" }]
+    },
+    "palestra": {
+      "lugar": "La palestra", "fondo": "polis",
+      "texto": ["Nerea ha atado dos cuernos a un saco de paja y lo ha puesto en un carro."],
+      "combate": { "enemigo": "toro-paja", "repetible": true, "victoria": "palestra-gana", "derrota": "palestra-pierde", "huida": "polis" }
+    },
+    "palestra-gana": {
+      "lugar": "La palestra", "fondo": "polis", "seguro": true,
+      "texto": ["El toro de paja pierde un cuerno y la dignidad. «Bien», dice Nerea. «El de verdad no lleva ruedas»."],
+      "opciones": [{ "t": "Otra vez", "ir": "palestra" }, { "t": "Volver a la ciudad", "ir": "polis" }]
+    },
+    "palestra-pierde": {
+      "lugar": "La palestra", "fondo": "polis", "seguro": true,
+      "texto": ["Te ha tumbado un saco de paja. Ione promete no contarlo. Ya está pensando en la rima."],
+      "opciones": [{ "t": "Otra vez", "ir": "palestra" }, { "t": "Volver a la ciudad", "ir": "polis" }]
+    },
+    "epilogo": {
+      "lugar": "Lo que se contará", "fondo": "polis", "seguro": true, "epilogo": true,
+      "texto": [
+        { "si": { "marca": "fin-matar" }, "t": "Contarán que {nombre} entró en el Laberinto y mató al monstruo. Casi nadie preguntará cómo se llamaba." },
+        { "si": { "marca": "fin-liberar" }, "t": "Contarán que {nombre} entró en el Laberinto y no salió a solas. Unos lo dirán como insulto y otros no." },
+        { "si": { "marca": "fin-encierro" }, "t": "Contarán que {nombre} entró en el Laberinto, salió y volvió a cerrar la puerta. Lo contarán en voz baja." },
+        "El Laberinto tiene tres finales. Este ha sido el tuyo."
+      ],
+      "opciones": [{ "t": "Seguir en Atenas", "ir": "polis" }]
+    }
+  }
+}

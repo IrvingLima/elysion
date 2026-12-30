@@ -29,7 +29,7 @@ Entrada, creación, polis, viaje, sala, combate, desenlace y ajustes con guardad
 - Diseño base de 390 px de ancho. El combate cabe sin desplazarse en 360 × 640 px.
 - En combate se ven a la vez los dos compañeros, con su vida, su opinión y si pueden relevar.
 - Botones de 44 × 44 px como mínimo, separados 8 px.
-- Texto de 16 px como mínimo y contraste 4,5:1 **medido sobre el panel translúcido con el fondo real detrás**.
+- Texto de 16 px como mínimo; 13 px en las notas de los botones de combate. Contraste 4,5:1 **medido sobre el panel translúcido con el fondo real detrás**.
 - Los estados seleccionado y deshabilitado se distinguen por forma o texto además del color. Un botón deshabilitado dice por qué.
 - Toda la partida se puede jugar con teclado y el foco siempre se ve.
 - El resultado del turno se anuncia con `aria-live`.

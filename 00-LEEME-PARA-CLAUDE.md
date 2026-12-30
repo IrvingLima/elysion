@@ -4,10 +4,16 @@
 | | |
 |---|---|
 | Actualizado | 2026-12-29 |
-| Fase | P0. El creador aprobó hacer seguidas las entregas 2 a 6 (2026-12-29) |
-| En curso | Entregas 2 a 6, rama `p0-completa` |
-| Siguiente | Entrega 2: pantalla de combate en móvil. Sin aprobar todavía |
-| Bloqueos | Ninguno. Lote 1 de imágenes en `recursos/`; faltan los lotes 2 a 4 |
+| Fase | P0 completo y jugable (v0.6.0). Falta la prueba con tres personas |
+| En curso | Nada |
+| Siguiente | Que el creador juegue y opine. Después, lotes 2 a 4 de imágenes y v1 |
+| Bloqueos | Ninguno. Faltan los lotes 2 a 4: donde no hay imagen se ven degradados e iconos provisionales |
+
+## Jugar
+`python -m http.server` en esta carpeta y abrir `http://localhost:8000`. Con doble clic no funciona.
+
+## Añadir una imagen
+Se guarda en `recursos/`, se enlaza en `estilo.css` (fondos) o en `IMAGENES` de `js/ui.js` (enemigos) y se añade a la lista de `sw.js`. Una prueba avisa si falta en la lista.
 
 ## Probar
 `node --test` pasa las pruebas y `node pruebas/simulador.js` muestra la tabla de equilibrio. Hace falta Node 24; no se instala nada más.
