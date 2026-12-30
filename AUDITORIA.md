@@ -49,8 +49,9 @@ La vida social sigue siendo un pilar: P0 la prueba con compañeros que opinan y 
 | Primer mito | Laberinto de Creta | 2026-12-29 |
 | Compañeros | Dos activos | 2026-12-29 |
 | Tono | Cercano | 2026-12-29 |
+| Imágenes de Muse | Se suben al repositorio público | 2026-12-29 |
 
-Pendiente: los cuatro mockups D clean, antes de la entrega 2.
+Pendiente: confirmar en las condiciones de Meta si las imágenes de Muse se pueden usar comercialmente. No se encontró la respuesta.
 
 ## Límites de esta auditoría
 - Las licencias son las anotadas en el archivo; no se consultaron en línea.

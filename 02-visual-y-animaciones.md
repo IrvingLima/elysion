@@ -3,7 +3,12 @@
 ## Dirección aprobada: D clean
 Bronce oscuro, paneles translúcidos, turquesa luminoso y dorado fino. Grecia antigua mezclada con tecnología, menús flotantes, HUD de MMO, mucho aire. Nada de MYTHOS ni de la interfaz de SAO.
 
-**Bloqueo para la entrega 2:** los mockups aprobados (entrada, HUD ciudad, jefe, menú) no venían en el paquete. Hacen falta para fijar colores, tipografía y espaciado.
+Los mockups aprobados y los colores están en `recursos/referencia/`. **De los mockups se toma el estilo, no las funciones.** No se implementan:
+- gemas ni botones de compra;
+- esperas en segundos, porque el combate es por turnos;
+- grupo de cuatro ni dioses jugables;
+- chat ni minimapa;
+- el tema claro y el nombre «EGEO» del menú.
 
 ## Recursos que Muse debe entregar para P0
 | Recurso | Cantidad |

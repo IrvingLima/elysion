@@ -7,7 +7,7 @@
 | Fase | P0, entrega 1 terminada (v0.1.0) |
 | En curso | Nada |
 | Siguiente | Entrega 2: pantalla de combate en móvil. Sin aprobar todavía |
-| Bloqueos | Mockups D clean, antes de la entrega 2 |
+| Bloqueos | Ninguno. Lote 1 de imágenes en `recursos/`; faltan los lotes 2 a 4 |
 
 ## Probar
 `node --test` pasa las pruebas y `node pruebas/simulador.js` muestra la tabla de equilibrio. Hace falta Node 24; no se instala nada más.
@@ -29,6 +29,8 @@ Mundo virtual griego que se siente como un MMO, jugado con menús y HUD, sin gr�
 | `03-datos-y-fuentes.md` | Qué hay de verdad en el archivo, licencias y ficha del juego |
 | `04-arquitectura-y-orden.md` | Técnica, entregas P0 y criterios de aceptación |
 | `05-investigacion-resumen.md` | Investigación original. Solo consulta |
+| `06-encargo-muse.md` | Encargo de imágenes a Muse, por lotes |
+| `recursos/` | Imágenes del juego. En `referencia/`, mockups y guía de estilo |
 
 **Si dos archivos se contradicen, gana el de número menor.** `05` nunca decide nada.
 
