@@ -4,8 +4,8 @@
 | | |
 |---|---|
 | Actualizado | 2026-12-29 |
-| Fase | P0, entrega 1 terminada (v0.1.0) |
-| En curso | Nada |
+| Fase | P0. El creador aprobó hacer seguidas las entregas 2 a 6 (2026-12-29) |
+| En curso | Entregas 2 a 6, rama `p0-completa` |
 | Siguiente | Entrega 2: pantalla de combate en móvil. Sin aprobar todavía |
 | Bloqueos | Ninguno. Lote 1 de imágenes en `recursos/`; faltan los lotes 2 a 4 |
 
