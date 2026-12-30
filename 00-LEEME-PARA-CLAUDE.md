@@ -4,10 +4,13 @@
 | | |
 |---|---|
 | Actualizado | 2026-12-29 |
-| Fase | P0, entrega 1 aprobada por el creador el 2026-12-29 |
-| En curso | Entrega 1, rama `entrega-1-combate` |
+| Fase | P0, entrega 1 terminada (v0.1.0) |
+| En curso | Nada |
 | Siguiente | Entrega 2: pantalla de combate en móvil. Sin aprobar todavía |
 | Bloqueos | Mockups D clean, antes de la entrega 2 |
+
+## Probar
+`node --test` pasa las pruebas y `node pruebas/simulador.js` muestra la tabla de equilibrio. Hace falta Node 24; no se instala nada más.
 
 ## Qué es
 Mundo virtual griego que se siente como un MMO, jugado con menús y HUD, sin gráficos 3D, para un jugador. Las mazmorras son mitos vivos cuyo desenlace cambia el jugador, y el mundo lo recuerda.
